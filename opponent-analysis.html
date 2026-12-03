@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T9ZL1CM490"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T9ZL1CM490');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opponent Analysis — SC Wave Training Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+
+    /* ── Art Hero ─────────────────────────────────────────────────────────── */
+    .analysis-hero {
+      position: relative;
+      background: #0D0D0D;
+      overflow: hidden;
+      padding: 72px 64px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 360px;
+    }
+    .hero-waves-tr {
+      position: absolute; top: 0; right: 0;
+      width: 440px; height: 100%;
+      opacity: 0.13; pointer-events: none;
+    }
+    .hero-waves-bl {
+      position: absolute; bottom: 0; left: 0;
+      width: 340px; height: 280px;
+      opacity: 0.08; pointer-events: none;
+    }
+    .hero-back {
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      text-decoration: none; margin-bottom: 36px; transition: color 0.2s;
+    }
+    .hero-back:hover { color: #F5C518; }
+    .hero-eyebrow {
+      position: relative; z-index: 2;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 11px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: #F5C518; margin-bottom: 14px;
+    }
+    .hero-title {
+      position: relative; z-index: 2;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: clamp(64px, 9vw, 108px);
+      line-height: 0.88; text-transform: uppercase;
+      color: #FFFFFF; letter-spacing: -0.5px; margin-bottom: 24px;
+    }
+    .hero-title .cyan { color: #00D4E4; }
+    .hero-divider {
+      position: relative; z-index: 2;
+      width: 56px; height: 3px;
+      background: linear-gradient(90deg, #F5C518, #00D4E4);
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      position: relative; z-index: 2;
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 14px; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.45); max-width: 520px; line-height: 1.65;
+    }
+
+    /* ── Pillars strip ────────────────────────────────────────────────────── */
+    .pillars-strip {
+      display: flex; background: #0D0D0D;
+    }
+    .pillar {
+      flex: 1; padding: 18px 20px; border-top: 2px solid transparent;
+    }
+    .pillar:nth-child(1) { border-color: #F5C518; background: rgba(245,197,24,0.05); }
+    .pillar:nth-child(2) { border-color: #00D4E4; background: rgba(0,212,228,0.05); }
+    .pillar:nth-child(3) { border-color: #F5C518; background: rgba(245,197,24,0.04); }
+    .pillar:nth-child(4) { border-color: #00D4E4; background: rgba(0,212,228,0.04); }
+    .pillar-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .pillar-desc {
+      font-family: 'Inter', sans-serif; font-size: 11px;
+      color: rgba(255,255,255,0.28); margin-top: 3px; line-height: 1.4;
+    }
+
+    /* ── Form page ────────────────────────────────────────────────────────── */
+    .form-page {
+      background: #111111;
+      padding: 56px 24px 96px;
+    }
+    .form-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ── Section cards ────────────────────────────────────────────────────── */
+    .form-section {
+      background: #1A1A1A;
+      border-radius: 8px;
+      padding: 32px 32px 28px;
+      margin-bottom: 20px;
+      border-top: 2px solid #F5C518;
+    }
+    .form-section.cyan-top { border-top-color: #00D4E4; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 10px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: #F5C518; margin-bottom: 18px;
+    }
+    .form-section.cyan-top .section-label { color: #00D4E4; }
+
+    /* ── Grid layouts ─────────────────────────────────────────────────────── */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field-row.thirds { grid-template-columns: 1fr 1fr 1fr; }
+    .field-row.wide { grid-template-columns: 2fr 1fr; }
+    @media (max-width: 580px) {
+      .field-row, .field-row.thirds, .field-row.wide { grid-template-columns: 1fr; }
+    }
+
+    /* ── Field ────────────────────────────────────────────────────────────── */
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+    .field label .req { color: #F5C518; margin-left: 2px; }
+    .field input, .field select, .field textarea {
+      background: #242424; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; color: #FFFFFF;
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      padding: 11px 14px; outline: none; transition: border-color 0.2s;
+      width: 100%; box-sizing: border-box;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #F5C518;
+    }
+    .field select { appearance: none; cursor: pointer; }
+    .field textarea { resize: vertical; min-height: 90px; line-height: 1.55; }
+    .field-hint {
+      font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.5;
+      color: rgba(255,255,255,0.4); margin: -2px 0 2px;
+    }
+
+    /* ── Formation picker ─────────────────────────────────────────────────── */
+    .formation-field { margin-top: 8px; }
+    .formation-field:first-child { margin-top: 0; }
+    .formation-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 4px; gap: 10px; flex-wrap: wrap;
+    }
+    .formation-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
+    }
+    .formation-name .req { color: #F5C518; margin-left: 2px; }
+    .formation-hint {
+      font-family: 'Inter', sans-serif; font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+    .formation-sub {
+      font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.5;
+      color: rgba(255,255,255,0.4); margin: 2px 0 12px;
+    }
+    .formation-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      border-radius: 4px; transition: outline 0.15s;
+    }
+    .formation-grid.missing { outline: 1px solid #ef4444; outline-offset: 4px; }
+    @media (max-width: 640px) {
+      .formation-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .formation-btn {
+      background: #242424; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 10px 6px 9px; cursor: pointer;
+      text-align: center; transition: all 0.15s; user-select: none;
+    }
+    .formation-btn:hover { border-color: rgba(245,197,24,0.4); }
+    .formation-btn.selected {
+      background: rgba(245,197,24,0.14); border-color: #F5C518;
+    }
+    .pitch-svg { width: 54px; height: auto; display: block; margin: 0 auto 7px; }
+    .pitch-outline { fill: rgba(255,255,255,0.03); stroke: rgba(255,255,255,0.22); stroke-width: 1; }
+    .pitch-line { stroke: rgba(255,255,255,0.22); stroke-width: 1; fill: none; }
+    .pitch-dot { fill: rgba(255,255,255,0.55); }
+    .pitch-dot.gk { fill: #00D4E4; }
+    .formation-btn.selected .pitch-dot { fill: #F5C518; }
+    .formation-btn.selected .pitch-dot.gk { fill: #00D4E4; }
+    .formation-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 13px; letter-spacing: 0.04em; color: rgba(255,255,255,0.75);
+      line-height: 1.25;
+    }
+    .formation-btn.selected .formation-label { color: #F5C518; }
+    .formation-label span { display: block; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.35); }
+    .formation-btn.selected .formation-label span { color: rgba(245,197,24,0.75); }
+
+    /* ── Coach radio ──────────────────────────────────────────────────────── */
+    .coach-radio { display: flex; gap: 10px; }
+    .coach-btn {
+      padding: 10px 22px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #242424; color: rgba(255,255,255,0.45);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.15s; user-select: none;
+    }
+    .coach-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+    .coach-btn.selected { background: rgba(0,212,228,0.12); border-color: #00D4E4; color: #00D4E4; }
+
+    /* ── Submit ───────────────────────────────────────────────────────────── */
+    .submit-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-top: 8px;
+    }
+    .submit-note {
+      font-family: 'Inter', sans-serif; font-size: 12px;
+      color: rgba(255,255,255,0.3); line-height: 1.5;
+    }
+    .submit-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #F5C518; color: #0D0D0D;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 14px 32px; border-radius: 4px; border: none;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .submit-btn:hover { background: #FAD84A; transform: translateY(-1px); }
+
+    /* ── Thank-you screen ─────────────────────────────────────────────────── */
+    .thankyou-screen {
+      display: none;
+      text-align: center;
+      padding: 80px 24px;
+    }
+    .thankyou-screen.visible { display: block; }
+    .ty-icon { font-size: 52px; margin-bottom: 20px; }
+    .ty-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 48px; letter-spacing: 0.02em; text-transform: uppercase;
+      color: #F5C518; margin-bottom: 12px;
+    }
+    .ty-sub {
+      font-family: 'Inter', sans-serif; font-size: 15px;
+      color: rgba(255,255,255,0.5); max-width: 420px;
+      margin: 0 auto 32px; line-height: 1.6;
+    }
+    .ty-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6); border-radius: 4px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 10px 20px; text-decoration: none; cursor: pointer;
+      transition: all 0.2s; margin: 6px;
+    }
+    .ty-btn:hover { border-color: #F5C518; color: #F5C518; }
+
+    .field-gap { margin-top: 16px; }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
+    select option { background: #242424; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-block">
+      <img class="sc-logo" src="assets/scwave-logo.png" alt="SC Wave" />
+      <div class="logo-text">
+        <span class="club">SC Wave</span>
+        <span class="hub">Player Training Hub</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <nav>
+        <a href="tactical-mental.html">Tactical &amp; Mental</a>
+        <a href="technical.html">Technical</a>
+        <a href="physical.html">Physical</a>
+        <a href="staff.html">Staff</a>
+        <a href="kitman-labs.html">Kitman Labs</a>
+        <a href="mls-next-fest.html">MLS NEXT Fest</a>
+        <a href="parent-education.html">Parent Education</a>
+        <a href="club-documents.html" class="active">Club Docs</a>
+      </nav>
+      <div class="mls-badge">
+        <img src="assets/mlsnext-logo.png" alt="MLS NEXT" />
+        <span>MLS NEXT</span>
+      </div>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<!-- Art Hero -->
+<div class="analysis-hero">
+  <svg class="hero-waves-tr" viewBox="0 0 440 520" fill="none">
+    <path d="M440,0 Q320,80 440,160 Q320,240 440,320 Q320,400 440,480 Q320,520 440,520" stroke="#F5C518" stroke-width="1.4" fill="none"/>
+    <path d="M440,20 Q300,100 440,180 Q300,260 440,340 Q300,420 440,500" stroke="#F5C518" stroke-width="1.1" fill="none"/>
+    <path d="M440,40 Q280,120 440,200 Q280,280 440,360 Q280,440 440,520" stroke="#00D4E4" stroke-width="0.9" fill="none"/>
+    <path d="M440,60 Q260,140 440,220 Q260,300 440,380 Q260,460 440,520" stroke="#00D4E4" stroke-width="0.7" fill="none"/>
+    <path d="M440,80 Q240,160 440,240 Q240,320 440,400 Q240,480 440,520" stroke="#F5C518" stroke-width="0.5" fill="none"/>
+    <path d="M440,100 Q220,180 440,260 Q220,340 440,420 Q220,500 440,520" stroke="#00D4E4" stroke-width="0.4" fill="none"/>
+  </svg>
+  <svg class="hero-waves-bl" viewBox="0 0 340 280" fill="none">
+    <path d="M0,280 Q90,200 0,120 Q90,50 0,0" stroke="#F5C518" stroke-width="1.2" fill="none"/>
+    <path d="M22,280 Q112,200 22,120 Q112,50 22,0" stroke="#F5C518" stroke-width="0.9" fill="none"/>
+    <path d="M44,280 Q134,200 44,120 Q134,50 44,0" stroke="#00D4E4" stroke-width="0.7" fill="none"/>
+    <path d="M66,280 Q156,200 66,120 Q156,50 66,0" stroke="#00D4E4" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <a href="club-documents.html" class="hero-back">← Back to Club Docs</a>
+  <div class="hero-eyebrow">Scouting &amp; Match Preparation · SC Wave MLS NEXT</div>
+  <h1 class="hero-title">Opponent<br><span class="cyan">Analysis</span></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Study your opponent before you play them. Identify their shape, their best and weakest players, and build your plan to win your individual match-up. Submit to your coaches before the next tactical session.</p>
+</div>
+
+<!-- 4-Pillar strip -->
+<div class="pillars-strip">
+  <div class="pillar"><div class="pillar-label">Formation</div><div class="pillar-desc">Overall shape &amp; system</div></div>
+  <div class="pillar"><div class="pillar-label">Build-Up &amp; Press</div><div class="pillar-desc">How they play out &amp; defend</div></div>
+  <div class="pillar"><div class="pillar-label">Key Players</div><div class="pillar-desc">Strongest &amp; weakest links</div></div>
+  <div class="pillar"><div class="pillar-label">Match-Up Plan</div><div class="pillar-desc">Your approach, your matchup</div></div>
+</div>
+
+<!-- Form -->
+<div class="form-page">
+  <div class="form-shell">
+
+    <!-- Form element -->
+    <form id="oppForm" novalidate>
+
+      <!-- 1 · Match Info -->
+      <div class="form-section">
+        <div class="section-label">01 · Match Information</div>
+        <div class="field-row thirds">
+          <div class="field">
+            <label>Player Name <span class="req">*</span></label>
+            <input type="text" name="player_name" placeholder="First Last" required />
+          </div>
+          <div class="field">
+            <label>Team Sector <span class="req">*</span></label>
+            <select name="team_sector" required>
+              <option value="" disabled selected>Select team</option>
+              <optgroup label="Homegrown">
+                <option>U13 (2014) Homegrown</option>
+                <option>U14 (2013) Homegrown</option>
+                <option>U15 (2012) Homegrown</option>
+                <option>U16 (2011) Homegrown</option>
+                <option>U17 (2010) Homegrown</option>
+                <option>U19 (2009/08) Homegrown</option>
+              </optgroup>
+              <optgroup label="Academy">
+                <option>U13 Academy</option>
+                <option>U14 Academy</option>
+                <option>U15 Academy</option>
+                <option>U16 Academy</option>
+                <option>U17 Academy</option>
+                <option>U19 Academy</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date of the Game <span class="req">*</span></label>
+            <input type="date" name="game_date" required />
+          </div>
+        </div>
+        <div class="field-row field-gap">
+          <div class="field">
+            <label>Opponent Analyzed <span class="req">*</span></label>
+            <input type="text" name="opponent_analyzed" placeholder="Club / team name" required />
+          </div>
+          <div class="field">
+            <label>Opponent players versus which team? <span class="req">*</span></label>
+            <input type="text" name="opponent_vs_team" placeholder="e.g. their U15 vs our U15 Homegrown" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 · Formation & Shape -->
+      <div class="form-section cyan-top">
+        <div class="section-label">02 · Formation &amp; Shape</div>
+
+        <div class="formation-field">
+          <div class="formation-head">
+            <span class="formation-name">Team Formation <span class="req">*</span></span>
+            <span class="formation-hint" id="formationOverallHint">Tap to select</span>
+          </div>
+          <p class="formation-sub">Which overall formation are you able to best identify?</p>
+          <div class="formation-grid" id="formationOverallGrid" data-hidden="formationOverall" data-hint="formationOverallHint"></div>
+          <input type="hidden" name="formation_overall" id="formationOverall" />
+        </div>
+
+        <div class="formation-field field-gap" style="margin-top:28px;">
+          <div class="formation-head">
+            <span class="formation-name">Attacking Shape — System <span class="req">*</span></span>
+            <span class="formation-hint" id="formationAttackHint">Tap to select</span>
+          </div>
+          <p class="formation-sub">Define the team shape when they are attacking.</p>
+          <div class="formation-grid" id="formationAttackGrid" data-hidden="formationAttack" data-hint="formationAttackHint"></div>
+          <input type="hidden" name="formation_attack" id="formationAttack" />
+          <div class="field field-gap">
+            <label>Notes on their attacking shape <span style="font-size:10px;opacity:0.4;">(optional)</span></label>
+            <textarea name="attack_note" placeholder="Anything about how their shape shifts when attacking..."></textarea>
+          </div>
+        </div>
+
+        <div class="formation-field field-gap" style="margin-top:28px;">
+          <div class="formation-head">
+            <span class="formation-name">Defending Shape — System <span class="req">*</span></span>
+            <span class="formation-hint" id="formationDefenseHint">Tap to select</span>
+          </div>
+          <p class="formation-sub">Define the team shape when they are defending.</p>
+          <div class="formation-grid" id="formationDefenseGrid" data-hidden="formationDefense" data-hint="formationDefenseHint"></div>
+          <input type="hidden" name="formation_defense" id="formationDefense" />
+          <div class="field field-gap">
+            <label>Notes on their defending shape <span style="font-size:10px;opacity:0.4;">(optional)</span></label>
+            <textarea name="defense_note" placeholder="Anything about how their shape shifts when defending..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · Build-Up & Pressing -->
+      <div class="form-section">
+        <div class="section-label">03 · Build-Up &amp; Pressing</div>
+        <div class="field">
+          <label>How do they build up from the back? <span class="req">*</span></label>
+          <p class="field-hint">Do they tend to play long when pressure is high? Do they overload the side of the ball? Do their forwards drop to build? Any exchange of positions noted?</p>
+          <textarea name="buildup_notes" required placeholder="Describe their build-up pattern..."></textarea>
+        </div>
+        <div class="field field-gap">
+          <label>How do they press the opponent's build up? <span class="req">*</span></label>
+          <p class="field-hint">Do they press high? Do they go man to man? Do they run at the GK if used? Do they press with 3 or 2 forwards? Is their back line exposed with space in behind, and side-of-the-ball man-to-man in the back?</p>
+          <textarea name="press_notes" required placeholder="Describe how they press..."></textarea>
+        </div>
+      </div>
+
+      <!-- 4 · Key Players -->
+      <div class="form-section cyan-top">
+        <div class="section-label">04 · Key Players</div>
+        <div class="field">
+          <label>Who are their strongest/best players? Why? <span class="req">*</span></label>
+          <p class="field-hint">Mention the player number and their characteristics.</p>
+          <textarea name="strongest_players" required placeholder="e.g. #9 — strong in the air, aggressive runs behind..."></textarea>
+        </div>
+        <div class="field field-gap">
+          <label>How do you plan to play against this/these player(s)? <span class="req">*</span></label>
+          <p class="field-hint">e.g. Should I run with this player? Should I look to anticipate so he doesn't get the ball behind me — always stay in front of him? Should I body him up versus take touches and combine around him?</p>
+          <textarea name="strongest_plan" required placeholder="Describe your plan against their best player(s)..."></textarea>
+        </div>
+        <div class="field field-gap">
+          <label>Who are their weakest players? Why? <span class="req">*</span></label>
+          <p class="field-hint">Mention the player number and their characteristics.</p>
+          <textarea name="weakest_players" required placeholder="e.g. #4 — slow to turn, weak on his left foot..."></textarea>
+        </div>
+        <div class="field field-gap">
+          <label>How do you plan to play against this/these player(s)? <span class="req">*</span></label>
+          <p class="field-hint">e.g. Should I take this player on in 1v1? Should I look to close distance quickly and use my strength/body him? Should I look to run behind and explore the space behind this player?</p>
+          <textarea name="weakest_plan" required placeholder="Describe your plan against their weakest player(s)..."></textarea>
+        </div>
+      </div>
+
+      <!-- 5 · Your Match-Up -->
+      <div class="form-section">
+        <div class="section-label">05 · Your Match-Up</div>
+        <div class="field">
+          <label>Who is/are the player(s) for your match-up when you play them? <span class="req">*</span></label>
+          <textarea name="matchups" required placeholder="The player(s) you expect to line up against directly..."></textarea>
+        </div>
+        <div class="field field-gap">
+          <label>Any comment for the coach and the team? <span style="font-size:10px;opacity:0.4;">(optional)</span></label>
+          <textarea name="coach_comment" placeholder="Anything else worth flagging before the match..."></textarea>
+        </div>
+      </div>
+
+      <!-- 6 · Your Copy -->
+      <div class="form-section cyan-top">
+        <div class="section-label">06 &middot; Your Copy</div>
+        <div class="field">
+          <label>Email(s) you would also like to receive your own responses <span style="font-size:10px;opacity:0.4;">(optional)</span></label>
+          <input type="text" name="cc_emails" id="ccEmails" placeholder="you@email.com, parent@email.com" />
+          <p class="field-hint" style="margin:2px 0 0;">
+            Separate multiple addresses with commas. A copy of this analysis will be sent to each one.
+          </p>
+          <p id="ccError" style="display:none;font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;color:#ef4444;margin:4px 0 0;"></p>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="form-section" style="border-top-color:transparent;background:transparent;padding:8px 0 0;">
+        <div class="submit-row">
+          <p class="submit-note">All fields marked <span style="color:#F5C518;">*</span> are required.<br>Your response goes to your team&rsquo;s coaches &mdash; and to any email you list in section 06.</p>
+          <button type="submit" class="submit-btn">Submit Analysis →</button>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Thank-you screen (hidden until submit) -->
+    <div class="thankyou-screen" id="thankYou">
+      <div class="ty-icon">✅</div>
+      <div class="ty-title">Analysis Submitted</div>
+      <p class="ty-sub">Coach Daniel will review your opponent analysis. Come to the next tactical session ready to talk through your match-up plan.</p>
+      <div style="margin-top:8px;">
+        <a href="club-documents.html" class="ty-btn">← Back to Club Docs</a>
+        <button class="ty-btn" onclick="location.reload()">Submit Another</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/scwave-logo.png" alt="SC Wave" />
+      <span>SC Wave Soccer Club · Founded 1978</span>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:danielmartini07@gmail.com">danielmartini07@gmail.com</a>
+      <div class="footer-mls">
+        <img src="assets/mlsnext-logo.png" alt="MLS NEXT" />
+        <span>MLS NEXT Member Club</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Formation diagrams ─────────────────────────────────────────────────── */
+  // Each formation: 11 dots [x,y] on a 0..80 / 0..110 pitch, dot[0] is the GK.
+  // y=0 is the attacking goal end, y=110 is the own-goal/GK end.
+  const FORMATIONS = [
+    { short: '4-3-3', sub: '1 CDM', label: '4-3-3 (1 CDM)', dots: [
+      [40,104], [13,78],[30,78],[50,78],[67,78], [40,64],[26,46],[54,46], [13,14],[40,14],[67,14]
+    ]},
+    { short: '4-3-3', sub: '2 CDM', label: '4-3-3 (2 CDM)', dots: [
+      [40,104], [13,78],[30,78],[50,78],[67,78], [28,64],[52,64],[40,44], [13,14],[40,14],[67,14]
+    ]},
+    { short: '4-4-2', sub: 'Box Mid', label: '4-4-2 (box midfield)', dots: [
+      [40,104], [13,78],[30,78],[50,78],[67,78], [28,66],[52,66],[28,42],[52,42], [28,14],[52,14]
+    ]},
+    { short: '4-4-2', sub: 'Flat Mid', label: '4-4-2 (flat midfield)', dots: [
+      [40,104], [13,78],[30,78],[50,78],[67,78], [13,56],[30,56],[50,56],[67,56], [28,14],[52,14]
+    ]},
+    { short: '4-4-2', sub: 'Diamond Mid', label: '4-4-2 (diamond midfield)', dots: [
+      [40,104], [13,78],[30,78],[50,78],[67,78], [40,66],[24,48],[56,48],[40,30], [28,14],[52,14]
+    ]},
+    { short: '3-4-3', sub: 'Diamond Mid', label: '3-4-3 (diamond midfield)', dots: [
+      [40,104], [22,78],[40,78],[58,78], [40,64],[24,46],[56,46],[40,28], [13,14],[40,14],[67,14]
+    ]},
+    { short: '3-5-2', sub: '2 CDM', label: '3-5-2 (2 CDM)', dots: [
+      [40,104], [22,78],[40,78],[58,78], [8,55],[72,55], [30,62],[50,62],[40,42], [28,14],[52,14]
+    ]},
+    { short: '3-5-2', sub: '1 CDM', label: '3-5-2 (1 CDM)', dots: [
+      [40,104], [22,78],[40,78],[58,78], [8,55],[72,55], [40,64],[28,44],[52,44], [28,14],[52,14]
+    ]}
+  ];
+
+  function pitchSVG(dots) {
+    let circles = dots.map((d, i) =>
+      '<circle class="pitch-dot' + (i === 0 ? ' gk' : '') + '" cx="' + d[0] + '" cy="' + d[1] + '" r="3.2"/>'
+    ).join('');
+    return '<svg class="pitch-svg" viewBox="0 0 80 110">' +
+      '<rect class="pitch-outline" x="4" y="4" width="72" height="102" rx="3"/>' +
+      '<line class="pitch-line" x1="4" y1="57" x2="76" y2="57"/>' +
+      '<circle class="pitch-line" cx="40" cy="57" r="9"/>' +
+      '<rect class="pitch-line" x="22" y="4" width="36" height="14"/>' +
+      '<rect class="pitch-line" x="22" y="92" width="36" height="14"/>' +
+      circles +
+      '</svg>';
+  }
+
+  function buildFormationGrid(gridId) {
+    const grid = document.getElementById(gridId);
+    grid.innerHTML = FORMATIONS.map(f =>
+      '<div class="formation-btn" data-label="' + f.label + '">' +
+        pitchSVG(f.dots) +
+        '<div class="formation-label">' + f.short + '<span>' + f.sub + '</span></div>' +
+      '</div>'
+    ).join('');
+  }
+
+  ['formationOverallGrid', 'formationAttackGrid', 'formationDefenseGrid'].forEach(buildFormationGrid);
+
+  document.querySelectorAll('.formation-grid').forEach(grid => {
+    const hiddenInput = document.getElementById(grid.dataset.hidden);
+    const hint = document.getElementById(grid.dataset.hint);
+    grid.querySelectorAll('.formation-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        grid.querySelectorAll('.formation-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        grid.classList.remove('missing');
+        hiddenInput.value = btn.dataset.label;
+        hint.textContent = btn.dataset.label;
+      });
+    });
+  });
+
+  /* ── Form submit ────────────────────────────────────────────────────────── */
+  document.getElementById('oppForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name      = this.player_name.value.trim();
+    const sector     = this.team_sector.value;
+    const gameDate   = this.game_date.value;
+    const oppAnalyzed= this.opponent_analyzed.value.trim();
+    const oppVsTeam  = this.opponent_vs_team.value.trim();
+    const buildup    = this.buildup_notes.value.trim();
+    const press      = this.press_notes.value.trim();
+    const strongPl   = this.strongest_players.value.trim();
+    const strongPlan = this.strongest_plan.value.trim();
+    const weakPl     = this.weakest_players.value.trim();
+    const weakPlan   = this.weakest_plan.value.trim();
+    const matchups   = this.matchups.value.trim();
+
+    const formationOverall = document.getElementById('formationOverall').value;
+    const formationAttack  = document.getElementById('formationAttack').value;
+    const formationDefense = document.getElementById('formationDefense').value;
+
+    const requiredTextFields = [
+      this.player_name, this.team_sector, this.game_date, this.opponent_analyzed, this.opponent_vs_team,
+      this.buildup_notes, this.press_notes, this.strongest_players, this.strongest_plan,
+      this.weakest_players, this.weakest_plan, this.matchups
+    ];
+
+    const missingFormations = [
+      { val: formationOverall, grid: 'formationOverallGrid' },
+      { val: formationAttack,  grid: 'formationAttackGrid' },
+      { val: formationDefense, grid: 'formationDefenseGrid' }
+    ].filter(f => !f.val);
+
+    document.querySelectorAll('.formation-grid').forEach(g => g.classList.remove('missing'));
+
+    if (!name || !sector || !gameDate || !oppAnalyzed || !oppVsTeam
+        || !buildup || !press || !strongPl || !strongPlan || !weakPl || !weakPlan || !matchups
+        || missingFormations.length) {
+
+      requiredTextFields.forEach(f => {
+        f.style.borderColor = f.value.trim() ? '' : '#ef4444';
+      });
+
+      missingFormations.forEach(f => {
+        document.getElementById(f.grid).classList.add('missing');
+      });
+
+      const firstBad = document.querySelector('[style*="rgb(239, 68, 68)"], .formation-grid.missing');
+      if (firstBad) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else window.scrollTo({ top: 300, behavior: 'smooth' });
+      return;
+    }
+
+    // Build mailto body for coach
+    const data = new FormData(this);
+    const lines = [
+      '=== SC WAVE OPPONENT ANALYSIS ===',
+      '',
+      'Player: '      + (data.get('player_name')       || '—'),
+      'Team Sector: ' + (data.get('team_sector')       || '—'),
+      'Date of the Game: ' + (data.get('game_date')     || '—'),
+      'Opponent Analyzed: ' + (data.get('opponent_analyzed') || '—'),
+      'Opponent players versus which team: ' + (data.get('opponent_vs_team') || '—'),
+      '',
+      '-- FORMATION & SHAPE --',
+      'Team Formation: '   + (formationOverall || '—'),
+      'Attacking Shape: '  + (formationAttack  || '—'),
+      'Attacking notes: '  + (data.get('attack_note')  || '—'),
+      'Defending Shape: '  + (formationDefense || '—'),
+      'Defending notes: '  + (data.get('defense_note') || '—'),
+      '',
+      '-- BUILD-UP & PRESSING --',
+      'How they build up from the back:',
+      data.get('buildup_notes') || '—',
+      '',
+      'How they press the build-up:',
+      data.get('press_notes') || '—',
+      '',
+      '-- KEY PLAYERS --',
+      'Strongest/best players (number & characteristics):',
+      data.get('strongest_players') || '—',
+      '',
+      'Plan against their strongest player(s):',
+      data.get('strongest_plan') || '—',
+      '',
+      'Weakest players (number & characteristics):',
+      data.get('weakest_players') || '—',
+      '',
+      'Plan against their weakest player(s):',
+      data.get('weakest_plan') || '—',
+      '',
+      '-- YOUR MATCH-UP --',
+      'Match-up player(s) for this game:',
+      data.get('matchups') || '—',
+      '',
+      'Comment for the coach and team:',
+      data.get('coach_comment') || '—',
+    ];
+
+    // Fernando Souza — assistant coach across the Homegrown teams only
+    const HOMEGROWN_ASSISTANT = 'ferhsouza88@gmail.com';
+    // Daniel Mattos — MLS NEXT Director, copied on every Homegrown team
+    const HOMEGROWN_DIRECTOR = 'danielmartini07@gmail.com';
+
+    const ANDRE  = 'andre_hayne@hotmail.com';   // Academy Director — on every Academy team
+    const TYLER  = 'tylerh@mksc.org';           // Tyler Howard
+    const TYLOR  = 'tylor.bacher09@gmail.com';  // Tylor Bacher
+
+    // Route email by team sector
+    const emailMap = {
+      // ── Homegrown (Coach Fernando added automatically below) ──
+      'U13 (2014) Homegrown':   { to: 'coach.hugofq@gmail.com',                    coach: ['Coach Hugo'] },
+      'U14 (2013) Homegrown':   { to: 'coach.hugofq@gmail.com',                    coach: ['Coach Hugo'] },
+      'U15 (2012) Homegrown':   { to: 'danielmartini07@gmail.com',                 coach: ['Coach Daniel'] },
+      'U16 (2011) Homegrown':   { to: 'danielmartini07@gmail.com',                 coach: ['Coach Daniel'] },
+      'U17 (2010) Homegrown':   { to: 'akohel@carrollu.edu,sagadin78@hotmail.com', coach: ['Coach Andy','Coach Steve'] },
+      'U19 (2009/08) Homegrown':{ to: 'akohel@carrollu.edu,sagadin78@hotmail.com', coach: ['Coach Andy','Coach Steve'] },
+
+      // ── Academy (Coach Andre on all; no Coach Fernando) ──
+      'U13 Academy':            { to: TYLOR + ',' + ANDRE,                         coach: ['Coach Tylor','Coach Andre'] },
+      'U14 Academy':            { to: TYLER + ',' + ANDRE,                         coach: ['Coach Tyler','Coach Andre'] },
+      'U15 Academy':            { to: TYLER + ',' + ANDRE,                         coach: ['Coach Tyler','Coach Andre'] },
+      'U16 Academy':            { to: ANDRE,                                       coach: ['Coach Andre'] },
+      'U17 Academy':            { to: ANDRE,                                       coach: ['Coach Andre'] },
+      'U19 Academy':            { to: ANDRE,                                       coach: ['Coach Andre'] },
+    };
+
+    const route  = emailMap[sector] || { to: 'danielmartini07@gmail.com', coach: ['Your coach'] };
+
+    // Coach Fernando assists every Homegrown team — added to those only
+    const isHomegrown = sector.includes('Homegrown');
+    const recipients  = route.to.split(',').map(x => x.trim()).filter(Boolean);
+    if (isHomegrown && !recipients.includes(HOMEGROWN_ASSISTANT)) recipients.push(HOMEGROWN_ASSISTANT);
+    if (isHomegrown && !recipients.includes(HOMEGROWN_DIRECTOR)) recipients.push(HOMEGROWN_DIRECTOR);
+    const toLine = recipients.join(',');
+    const names = route.coach.slice();
+    if (isHomegrown) names.push('Coach Fernando');
+    if (isHomegrown && !names.includes('Coach Daniel')) names.push('Coach Daniel');
+    const coachLabel = names.length > 1
+      ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]
+      : names[0];
+
+    // ── Copy-to-me addresses (optional) ───────────────────────────────────
+    const ccField = document.getElementById('ccEmails');
+    const ccError = document.getElementById('ccError');
+    const ccRaw   = ccField.value.trim();
+    let ccList    = [];
+
+    ccError.style.display = 'none';
+    ccField.style.borderColor = '';
+
+    if (ccRaw) {
+      ccList = ccRaw.split(/[,;\s]+/).filter(Boolean);
+      const bad = ccList.filter(a => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a));
+      if (bad.length) {
+        ccField.style.borderColor = '#ef4444';
+        ccError.textContent = 'Check this address' + (bad.length > 1 ? 'es' : '') + ': ' + bad.join(', ');
+        ccError.style.display = 'block';
+        ccField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+    }
+
+    const subject = encodeURIComponent('Opponent Analysis — ' + (data.get('player_name') || 'Player') + ' vs ' + (data.get('opponent_analyzed') || 'Opponent') + ' (' + (data.get('game_date') || '') + ')');
+    const body    = encodeURIComponent(lines.join('\n'));
+
+    const ccParam = ccList.length ? '&cc=' + encodeURIComponent(ccList.join(',')) : '';
+    window.location.href = 'mailto:' + toLine + '?subject=' + subject + ccParam + '&body=' + body;
+
+    // Update thank-you coach name
+    document.querySelector('.ty-sub').textContent =
+      coachLabel + ' will review your opponent analysis.'
+      + (ccList.length ? ' A copy is on its way to ' + ccList.join(', ') + '.' : '')
+      + ' Come to the next tactical session ready to talk through your match-up plan.';
+
+    // Show thank-you
+    document.getElementById('oppForm').style.display = 'none';
+    const ty = document.getElementById('thankYou');
+    ty.classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>
