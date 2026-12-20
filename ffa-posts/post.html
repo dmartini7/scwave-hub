@@ -1,64 +1,71 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:var(--h);overflow:hidden;background:#000;font-family:'Open Sans',sans-serif;color:#fff}
-.wrap{position:relative;width:1080px;height:var(--h);overflow:hidden;display:flex;flex-direction:column;align-items:center;
+.wrap{position:relative;width:1080px;height:var(--h);overflow:hidden;
  background:
-  radial-gradient(ellipse 60% 35% at 15% 30%,rgba(188,35,43,.55),transparent 70%),
-  radial-gradient(ellipse 60% 35% at 85% 30%,rgba(14,81,144,.75),transparent 70%),
-  radial-gradient(ellipse 80% 40% at 50% 0%,#0E5190 0%,transparent 70%),
-  linear-gradient(180deg,#020a16 0%,#03101f 55%,#000 100%)}
-/* spotlight beams */
-.beam{position:absolute;top:-120px;width:260px;height:calc(var(--h)*.75);background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 80%);filter:blur(18px);transform-origin:top center}
-.b1{left:80px;transform:rotate(-22deg)}.b2{right:80px;transform:rotate(22deg)}.b3{left:410px;transform:rotate(-4deg);opacity:.6}
-/* court floor */
-.floor{position:absolute;left:-10%;right:-10%;bottom:0;height:var(--floor);
- background:linear-gradient(180deg,transparent,rgba(14,81,144,.25));
- transform:perspective(600px) rotateX(55deg);transform-origin:bottom;
- background-image:linear-gradient(rgba(255,255,255,.12) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.12) 2px,transparent 2px);background-size:120px 120px}
-.slash{position:absolute;height:14px;width:900px;transform:rotate(-8deg)}
-.sl1{background:#BC232B;left:-260px;top:var(--sl)}.sl2{background:#fff;left:-260px;top:calc(var(--sl) + 24px);height:6px}
-.sl3{background:#0E5190;right:-300px;left:auto;top:calc(var(--sl) - 70px)}.sl4{background:#fff;right:-300px;left:auto;top:calc(var(--sl) - 46px);height:6px}
-.c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;padding-top:var(--pt)}
-.logos{display:flex;align-items:center;gap:34px}
-.logos img{height:var(--logo);filter:drop-shadow(0 8px 24px rgba(0,0,0,.7))}
-.logos .x{font-family:'Bebas Neue';font-size:70px;color:#F5DE1F;line-height:1}
-.kicker{margin-top:var(--g1);font-family:'Bebas Neue';font-size:42px;letter-spacing:8px;color:#F5DE1F}
-.kicker i{color:#94F005;font-style:normal}
-.head{position:relative;margin-top:2px;text-align:center}
-.head h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.84;letter-spacing:3px;transform:skewX(-8deg);
- background:linear-gradient(180deg,#ffffff 0%,#e9eef5 40%,#8d99a8 52%,#ffffff 62%,#c9d2dc 100%);-webkit-background-clip:text;color:transparent;
- filter:drop-shadow(0 5px 0 #BC232B) drop-shadow(0 10px 0 #0E5190) drop-shadow(0 18px 24px rgba(0,0,0,.8))}
-.banner{margin-top:var(--g2);display:flex;align-items:center;gap:20px;background:#BC232B;padding:8px 36px 4px;transform:skewX(-12deg);box-shadow:8px 8px 0 #0E5190}
-.banner span{display:inline-block;transform:skewX(12deg);font-family:'Bebas Neue';font-size:54px;letter-spacing:4px}
-.banner b{font-weight:400;color:#F5DE1F;font-size:72px;line-height:.9}
-.panel{margin-top:var(--g3);width:960px;border:3px solid rgba(255,255,255,.85);background:rgba(0,0,0,.45);backdrop-filter:blur(4px);position:relative}
-.panel .lab{position:absolute;top:-26px;left:24px;font-family:'Bebas Neue';font-size:40px;letter-spacing:5px;padding:4px 20px 0;background:#0E5190;line-height:1.1}
-.panel.g .lab{background:#BC232B}
-.row{display:flex;justify-content:center;gap:var(--cg);padding:var(--pp) 20px calc(var(--pp) - 6px)}
-.chip{font-family:'Bebas Neue';font-size:var(--chip);letter-spacing:1px;min-width:var(--cw);text-align:center;padding:10px 0 2px;
- background:linear-gradient(180deg,#1a6bb8,#0E5190 55%,#093a68);border-top:3px solid #fff;transform:skewX(-8deg);box-shadow:0 6px 0 #04182d}
-.g .chip{background:linear-gradient(180deg,#d8363e,#BC232B 55%,#8c1a20);box-shadow:0 6px 0 #4a0b0f}
-.chip span{display:inline-block;transform:skewX(8deg)}
-.foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;align-items:stretch}
-.foot div{flex:1;text-align:center;padding:20px 10px 22px;font-family:'Bebas Neue';font-size:40px;letter-spacing:3px;line-height:1}
-.foot small{display:block;font-family:'Open Sans';font-weight:700;font-size:17px;letter-spacing:3px;margin-bottom:6px;opacity:.85}
-.f1{background:#0E5190}.f2{background:#000;border-top:5px solid #F5DE1F;color:#F5DE1F}.f3{background:#BC232B}
+  radial-gradient(ellipse 55% 40% at 78% 45%,rgba(14,81,144,.9),transparent 70%),
+  radial-gradient(ellipse 45% 35% at 95% 75%,rgba(188,35,43,.75),transparent 70%),
+  radial-gradient(ellipse 50% 30% at 10% 15%,rgba(14,81,144,.5),transparent 70%),
+  linear-gradient(180deg,#010814 0%,#031327 50%,#000 100%)}
+.beam{position:absolute;top:-150px;width:300px;height:80%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 75%);filter:blur(22px);transform-origin:top center}
+.b1{left:560px;transform:rotate(18deg)}.b2{left:860px;transform:rotate(-14deg)}.b3{left:250px;transform:rotate(-10deg);opacity:.35}
+.lights{position:absolute;top:0;left:0;right:0;height:140px;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 3px,rgba(255,255,255,.25) 5px,transparent 12px);background-size:90px 70px;opacity:.35;filter:blur(1px);
+ -webkit-mask-image:linear-gradient(180deg,#000,transparent)}
+.slab{position:absolute;right:-120px;top:var(--slab);width:820px;height:var(--slabh);transform:skewX(-14deg);
+ background:linear-gradient(135deg,#BC232B 0 22%,transparent 22% 26%,#0E5190 26% 100%);opacity:.95;box-shadow:0 0 80px rgba(14,81,144,.6)}
+.slab:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px)}
+.big13{position:absolute;right:-30px;top:var(--b13);font-family:'Bebas Neue';font-size:var(--b13s);line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.18)}
+.p{position:absolute;bottom:var(--pb);filter:drop-shadow(0 0 2px rgba(255,255,255,.5)) drop-shadow(-12px 0 30px rgba(0,0,0,.8))}
+.girl{height:var(--gh);left:var(--gl)}
+.boy{height:var(--bh);left:var(--bl)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:var(--fade);background:linear-gradient(180deg,transparent,#000 75%)}
+.left{position:absolute;left:60px;top:var(--pt);width:var(--lw);z-index:3}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:var(--logo);filter:drop-shadow(0 6px 16px rgba(0,0,0,.7))}
+.logos .sep{width:2px;height:calc(var(--logo)*.7);background:rgba(255,255,255,.35)}
+.logos .puma{height:calc(var(--logo)*.62)}
+.kicker{white-space:nowrap;margin-top:var(--g1);font-family:'Bebas Neue';font-size:36px;letter-spacing:5px;color:#F5DE1F}
+h1{width:max-content;padding-right:20px;font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;letter-spacing:2px;transform:skewX(-8deg);transform-origin:left;
+ background:linear-gradient(180deg,#fff 0%,#eef2f7 42%,#8b97a6 52%,#fff 64%,#cfd7e0 100%);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(5px 5px 0 #BC232B) drop-shadow(5px 5px 0 #0E5190) drop-shadow(0 14px 24px rgba(0,0,0,.8))}
+.tag{display:inline-flex;align-items:center;gap:14px;margin-top:var(--g2);background:#94F005;color:#000;padding:6px 22px 2px;transform:skewX(-12deg);box-shadow:6px 6px 0 #0E5190}
+.tag span{display:inline-block;transform:skewX(12deg);font-family:'Bebas Neue';font-size:46px;letter-spacing:3px}
+.tag b{font-weight:400;font-size:62px;line-height:.9}
+.grp{margin-top:var(--g3)}
+.gl{font-family:'Bebas Neue';font-size:34px;letter-spacing:6px;display:flex;align-items:center;gap:14px}
+.gl:after{content:"";flex:1;height:3px;background:linear-gradient(90deg,#fff,transparent)}
+.chips{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:10px;margin-top:10px;width:var(--cwid)}
+.chip{font-family:'Bebas Neue';font-size:var(--chip);text-align:center;padding:8px 0 1px;transform:skewX(-10deg);
+ background:linear-gradient(180deg,#1b6fbf,#0E5190 55%,#093a68);border-left:5px solid #fff;box-shadow:0 5px 0 #04182d}
+.g .chips{grid-template-columns:repeat(4,1fr);width:calc(var(--cwid) + 40px)}
+.g .chip{background:linear-gradient(180deg,#dd3a43,#BC232B 55%,#8c1a20);box-shadow:0 5px 0 #4a0b0f}
+.chip span{display:inline-block;transform:skewX(10deg)}
+.foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;height:var(--fh)}
+.foot>div{display:flex;flex-direction:column;justify-content:center;padding-left:40px;font-family:'Bebas Neue';font-size:42px;letter-spacing:3px;line-height:1}
+.foot small{font-family:'Open Sans';font-weight:800;font-size:16px;letter-spacing:3px;margin-bottom:6px;opacity:.85}
+.f1{flex:1;background:#0E5190;clip-path:polygon(0 0,100% 0,93% 100%,0 100%)}
+.f2{flex:1;background:#BC232B;margin-left:-30px;padding-left:70px!important;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+.f3{flex:1.05;background:#000;margin-left:-30px;padding-left:70px!important;color:#F5DE1F;border-top:5px solid #F5DE1F;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%)}
 </style></head>
 <body><div class="wrap">
+<div class="lights"></div>
 <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
-<div class="floor"></div>
-<div class="slash sl1"></div><div class="slash sl2"></div><div class="slash sl3"></div><div class="slash sl4"></div>
-<div class="c">
- <div class="logos"><img src="assets/ffa-logo.png"><span class="x">×</span><img src="assets/idleague-logo.png"></div>
- <div class="kicker">ILLINOIS FUTSAL FACTORY <i>·</i> ID LEAGUE CHICAGO</div>
- <div class="head"><h1>PLAYOFF<br>BOUND</h1></div>
- <div class="banner"><span><b>13</b> TEAMS IN THE FINAL FOUR</span></div>
- <div class="panel"><div class="lab">BOYS · 9</div><div class="row">
+<div class="slab"></div>
+<div class="big13">13</div>
+<img class="p girl" src="assets/player-girl.png">
+<img class="p boy" src="assets/player-boy.png">
+<div class="fade"></div>
+<div class="left">
+ <div class="logos"><img src="assets/ffa-logo.png"><div class="sep"></div><img src="assets/idleague-logo.png"><div class="sep"></div><img class="puma" src="assets/puma.svg"></div>
+ <div class="kicker">ID LEAGUE CHICAGO · FINAL FOUR</div>
+ <h1>PLAYOFF<br>BOUND</h1>
+ <div class="tag"><span><b>13</b> ILFFA TEAMS</span></div>
+ <div class="grp"><div class="gl">BOYS</div><div class="chips">
   <div class="chip"><span>U8</span></div><div class="chip"><span>U9</span></div><div class="chip"><span>U10</span></div><div class="chip"><span>U11</span></div><div class="chip"><span>U13</span></div><div class="chip"><span>U14</span></div><div class="chip"><span>U15</span></div><div class="chip"><span>U16</span></div><div class="chip"><span>U17</span></div></div></div>
- <div class="panel g"><div class="lab">GIRLS · 4</div><div class="row">
+ <div class="grp g"><div class="gl">GIRLS</div><div class="chips">
   <div class="chip"><span>U9</span></div><div class="chip"><span>U11</span></div><div class="chip"><span>U12</span></div><div class="chip"><span>U13</span></div></div></div>
 </div>
-<div class="foot"><div class="f1"><small>SEMIFINALS</small>SAT DEC 26</div><div class="f2"><small>CHAMPIONSHIP SUNDAY</small>SUN DEC 27</div><div class="f3"><small>COME SUPPORT</small>PACK THE STANDS</div></div>
+<div class="foot"><div class="f1"><small>SEMIFINALS</small>SAT · DEC 26</div><div class="f2"><small>CHAMPIONSHIP SUNDAY</small>SUN · DEC 27</div><div class="f3"><small>COME SUPPORT</small>PACK THE STANDS</div></div>
 </div></body></html>
