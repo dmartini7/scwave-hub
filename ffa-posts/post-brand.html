@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:var(--h);overflow:hidden;font-family:'Open Sans',sans-serif;color:#fff}
+.wrap{position:relative;width:1080px;height:var(--h);overflow:hidden;background:#0E5190}
+.wrap:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px)}
+.red{position:absolute;top:0;bottom:0;left:var(--rx);width:900px;background:#BC232B;transform:skewX(-12deg);transform-origin:bottom}
+.blk{position:absolute;top:0;bottom:0;left:calc(var(--rx) - 46px);width:22px;background:#000;transform:skewX(-12deg);transform-origin:bottom}
+.wm{position:absolute;right:-140px;top:var(--wmt);width:var(--wms);opacity:.12;filter:grayscale(1) brightness(3)}
+.p{position:absolute;bottom:var(--pb);z-index:2;filter:drop-shadow(-14px 10px 0 rgba(0,0,0,.25))}
+.girl{height:var(--gh);left:var(--gl)}
+.boy{height:var(--bh);left:var(--bl)}
+.left{position:absolute;left:64px;top:var(--pt);width:var(--lw);z-index:3}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:var(--logo)}
+.logos .sep{width:2px;height:calc(var(--logo)*.65);background:rgba(255,255,255,.4)}
+.logos .puma{height:calc(var(--logo)*.6)}
+.kick{margin-top:var(--g1);display:inline-block;background:#fff;color:#0E5190;font-family:'Bebas Neue';font-size:34px;letter-spacing:4px;padding:6px 16px 2px}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.8;letter-spacing:4px;margin-top:var(--g1b);color:#fff;text-shadow:8px 8px 0 #BC232B}
+.sub{font-family:'Bebas Neue';font-size:var(--sub);line-height:.95;letter-spacing:2px;margin-top:14px}
+.sub b{font-weight:400;color:#94F005}
+.body{font-size:var(--bodyf);line-height:1.45;font-weight:600;margin-top:var(--g2);max-width:480px;border-left:6px solid #F5DE1F;padding-left:18px}
+.body em{font-style:normal;font-weight:800;color:#F5DE1F}
+.grp{margin-top:var(--g3)}
+.lab{display:inline-block;font-family:'Bebas Neue';font-size:30px;letter-spacing:5px;padding:4px 14px 0;background:#fff;color:#0E5190}
+.grp.g .lab{background:#BC232B;color:#fff}
+.ages{font-family:'Bebas Neue';font-size:var(--age);letter-spacing:1px;line-height:1.05;margin-top:8px;max-width:var(--aw)}
+.ages i{font-style:normal;color:rgba(255,255,255,.4)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:var(--fh);z-index:4;background:#fff;display:flex;align-items:center;color:#000}
+.foot>div{flex:1;padding-left:64px;display:flex;flex-direction:column;justify-content:center}
+.foot small{font-weight:800;font-size:17px;letter-spacing:4px;color:#BC232B}
+.foot span{font-family:'Bebas Neue';font-size:52px;letter-spacing:2px;color:#0E5190;line-height:1;margin-top:4px}
+.foot .vs{flex:0 0 6px;height:60%;background:#0E5190;padding:0}
+.foot .h{flex:.9;color:#000}
+.foot .h span{color:#000;font-size:40px}
+</style></head>
+<body><div class="wrap">
+<div class="blk"></div><div class="red"></div>
+<img class="wm" src="assets/ffa-logo.png">
+<img class="p girl" src="assets/hero-girl.png">
+<img class="p boy" src="assets/hero-boy.png">
+<div class="left">
+ <div class="logos"><img src="assets/ffa-logo.png"><div class="sep"></div><img src="assets/idleague-logo.png"><div class="sep"></div><img class="puma" src="assets/puma.svg"></div>
+ <div class="kick">ID League Chicago · Playoffs</div>
+ <h1>PROUD.</h1>
+ <div class="sub"><b>13 ILFFA teams</b><br>earned their spot</div>
+ <div class="body">They put in the work all season to get here. Next weekend, we play for each other and we play <em style="white-space:nowrap">with pride.</em></div>
+ <div class="grp"><div class="lab">Boys</div><div class="ages">U8&nbsp;<i>/</i> U9&nbsp;<i>/</i> U10&nbsp;<i>/</i> U11&nbsp;<i>/</i> U13&nbsp;<i>/</i> U14&nbsp;<i>/</i> U15&nbsp;<i>/</i> U16&nbsp;<i>/</i> U17</div></div>
+ <div class="grp g"><div class="lab">Girls</div><div class="ages">U9&nbsp;<i>/</i> U11&nbsp;<i>/</i> U12&nbsp;<i>/</i> U13</div></div>
+</div>
+<div class="foot">
+ <div><small>SEMIFINALS</small><span>SAT · DEC 26</span></div>
+ <div class="vs"></div>
+ <div><small>CHAMPIONSHIP</small><span>SUN · DEC 27</span></div>
+</div>
+</div></body></html>
