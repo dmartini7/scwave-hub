@@ -14,7 +14,7 @@ body{width:1080px;height:var(--h);overflow:hidden;font-family:'Open Sans',sans-s
 .kick{background:#fff;color:#0E5190;font-family:'Bebas Neue';font-size:28px;letter-spacing:4px;padding:5px 14px 1px}
 .ttl{width:100%;z-index:2;margin-top:var(--g1)}
 h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;letter-spacing:4px;text-shadow:8px 8px 0 #BC232B}
-.sub{display:flex;align-items:center;gap:20px;margin-top:var(--g2)}
+.sub{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:var(--g2)}
 .bar{background:#F5DE1F;color:#000;transform:skewX(-12deg);padding:6px 22px 1px;box-shadow:7px 7px 0 #BC232B}
 .bar span{display:inline-block;transform:skewX(12deg);font-family:'Bebas Neue';font-size:var(--bar);letter-spacing:3px}
 .sub p{font-family:'Bebas Neue';font-size:var(--sp);letter-spacing:3px}
@@ -41,14 +41,20 @@ h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;
 .go{z-index:2;position:absolute;left:0;right:0;bottom:0;height:var(--fh);background:#fff;display:flex;align-items:center;justify-content:center;gap:18px}
 .go span{font-family:'Bebas Neue';font-size:var(--go);letter-spacing:5px;color:#0E5190}
 .go em{font-style:normal;color:#BC232B}
+.pol{position:absolute;z-index:3;right:var(--phr);top:var(--pht);width:var(--phw);background:#fff;padding:14px 14px 0;transform:rotate(3deg);box-shadow:12px 14px 0 rgba(0,0,0,.3)}
+.pol img{display:block;width:100%}
+.pol div{font-family:'Bebas Neue';color:#0E5190;font-size:var(--phc);letter-spacing:3px;text-align:center;padding:8px 0 6px}
+.sum{display:var(--sumd,flex)!important}
+.col+.col{padding-top:var(--c2t,0)}
 </style></head>
 <body><div class="wrap">
 <svg class="court" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="6">
 <rect x="60" y="60" width="960" height="1800"/><line x1="60" y1="960" x2="1020" y2="960"/><circle cx="540" cy="960" r="170"/>
 <path d="M300 60 A240 240 0 0 0 780 60"/><path d="M300 1860 A240 240 0 0 1 780 1860"/></g></svg>
 <div class="top"><div class="logos"><img src="assets/ffa-logo.png"><div class="sep"></div><img src="assets/idleague-logo.png"><div class="sep"></div><img class="puma" src="assets/puma.svg"></div><div class="kick">ID League Chicago · Session 1</div></div>
-<div class="ttl"><h1>AWARD WINNERS</h1>
+<div class="ttl"><h1>AWARD<br>WINNERS</h1>
  <div class="sub"><div class="bar"><span>Individual awards</span></div><p><b>12 ILFFA</b> players honored</p></div></div>
+<div class="pol"><img src="assets/u14-awards-crop.jpg"><div>U14 Boys · Session 1 winners</div></div>
 <div class="grid">
 <div class="col">
  <div class="div" style="order:0"><div class="dh"><span>U8 Boys</span><i>1st Division</i></div>
