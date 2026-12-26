@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:var(--h);overflow:hidden;font-family:'Open Sans',sans-serif;color:#fff}
+.wrap{position:relative;width:1080px;height:var(--h);overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 45%,#1564ad,#0E5190 60%,#0a3d6e);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:var(--pad) 0}
+.court{position:absolute;inset:0;opacity:.16}
+.logos{display:flex;align-items:center;gap:22px;z-index:2}
+.logos img{height:var(--logo)}
+.logos .sep{width:2px;height:calc(var(--logo)*.65);background:rgba(255,255,255,.45)}
+.logos .puma{height:calc(var(--logo)*.6)}
+.ttl{text-align:center;z-index:2}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;letter-spacing:6px;text-shadow:9px 9px 0 #BC232B}
+.to{font-family:'Bebas Neue';font-size:var(--to);letter-spacing:4px;margin-top:10px}
+.to b{font-weight:400;color:#F5DE1F}
+/* ticket */
+.tk{z-index:2;display:flex;width:940px;transform:rotate(-3.5deg);filter:drop-shadow(14px 18px 0 rgba(0,0,0,.28))}
+.main{flex:1;background:#fff;color:#000;position:relative;
+ -webkit-mask:radial-gradient(circle 22px at 100% 50%,transparent 21px,#000 22px)}
+.stub{width:200px;background:#BC232B;position:relative;display:flex;align-items:center;justify-content:center;border-left:4px dashed #fff;
+ -webkit-mask:radial-gradient(circle 22px at 0 50%,transparent 21px,#000 22px)}
+.stub div{transform:rotate(-90deg);white-space:nowrap;text-align:center;font-family:'Bebas Neue'}
+.stub small{display:block;font-size:26px;letter-spacing:6px;opacity:.85}
+.stub span{display:block;font-size:76px;letter-spacing:3px;line-height:.9}
+.strip{background:#0E5190;color:#fff;font-family:'Bebas Neue';font-size:26px;letter-spacing:5px;padding:12px 30px 8px;display:flex;justify-content:space-between}
+.strip i{font-style:normal;color:#F5DE1F}
+.in{padding:var(--tp) 30px var(--tp)}
+.ev{font-family:'Bebas Neue';font-size:var(--ev);line-height:.9;letter-spacing:2px;color:#0E5190}
+.ev em{font-style:normal;color:#BC232B}
+.dates{display:flex;gap:0;margin-top:16px;border-top:3px solid #000;border-bottom:3px solid #000}
+.dates>div{flex:1;padding:10px 0 6px}
+.dates>div+div{border-left:3px solid #000;padding-left:22px}
+.dates small,.tm small{display:block;font-weight:800;font-size:14px;letter-spacing:4px;color:#BC232B}
+.dates span{font-family:'Bebas Neue';font-size:var(--dt);letter-spacing:2px;line-height:1}
+.tm{display:flex;gap:26px;margin-top:14px}
+.tm>div{font-family:'Bebas Neue';font-size:var(--ag);line-height:1.05;letter-spacing:1px}
+.tm i{font-style:normal;color:#9aa6b2}
+.fine{margin-top:14px;font-size:var(--fine);font-weight:700;color:#333;line-height:1.4}
+.fine b{color:#BC232B;font-weight:800}
+.go{z-index:2;font-family:'Bebas Neue';font-size:var(--go);letter-spacing:5px;color:#F5DE1F}
+</style></head>
+<body><div class="wrap">
+<svg class="court" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="6">
+<rect x="60" y="60" width="960" height="1800"/><line x1="60" y1="960" x2="1020" y2="960"/><circle cx="540" cy="960" r="170"/><circle cx="540" cy="960" r="8" fill="#fff"/>
+<path d="M300 60 A240 240 0 0 0 780 60"/><path d="M300 1860 A240 240 0 0 1 780 1860"/><rect x="460" y="20" width="160" height="40"/><rect x="460" y="1860" width="160" height="40"/></g></svg>
+<div class="logos"><img src="assets/ffa-logo.png"><div class="sep"></div><img src="assets/idleague-logo.png"><div class="sep"></div><img class="puma" src="assets/puma.svg"></div>
+<div class="ttl"><h1>GOOD LUCK</h1><div class="to">To all <b>13 ILFFA teams</b> this weekend</div></div>
+<div class="tk">
+ <div class="main">
+  <div class="strip"><span>ID League Chicago</span><i>Playoffs 2026</i></div>
+  <div class="in">
+   <div class="ev">Playoff <em>weekend</em></div>
+   <div class="dates"><div><small>SEMIFINALS</small><span>Sat · Dec 26</span></div><div><small>CHAMPIONSHIP</small><span>Sun · Dec 27</span></div></div>
+   <div class="tm"><div><small>GIRLS</small>U11 <i>·</i> U12 <i>·</i> U13</div><div><small>BOYS</small>U8 <i>·</i> U9 <i>·</i> U10 <i>·</i> U11 <i>·</i> U12<br>U13 <i>·</i> U14 <i>·</i> U15 <i>·</i> U16 <i>·</i> U17</div></div>
+   <div class="fine"><b>Players: bring your ID card.</b> No ID, no play. Spectators $10 · players, coaches &amp; seniors free.</div>
+  </div>
+ </div>
+ <div class="stub"><div><small>ADMIT</small><span>13 TEAMS</span></div></div>
+</div>
+<div class="go">Let's go, ILFFA!</div>
+</div></body></html>
