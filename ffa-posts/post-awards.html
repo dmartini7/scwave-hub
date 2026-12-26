@@ -20,9 +20,9 @@ h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;
 .sub p{font-family:'Bebas Neue';font-size:var(--sp);letter-spacing:3px}
 .sub p b{font-weight:400;color:#F5DE1F}
 .grid{width:100%;z-index:2;margin-top:var(--g3);display:flex;gap:var(--gg,24px);flex-direction:var(--fd)}.col{flex:1;display:var(--cd,block);flex-direction:column;gap:var(--cg)}
-.sum{display:flex;background:#F5DE1F;color:#000;box-shadow:8px 8px 0 #BC232B;margin-top:4px}
-.sum>div{flex:1;text-align:center;padding:var(--sp2) 0;display:flex;align-items:center;justify-content:center;gap:10px}
-.sum>div+div{border-left:3px solid rgba(0,0,0,.2)}
+.sum{display:flex;flex-direction:var(--sd,row);background:#F5DE1F;color:#000;box-shadow:8px 8px 0 #BC232B;margin-top:4px}
+.sum>div{flex:1;text-align:center;padding:var(--sp2) 0 var(--sp2) var(--spl,0);display:flex;align-items:center;justify-content:var(--sj,center);gap:10px}
+.sum>div+div{border-left:var(--sbl,3px solid rgba(0,0,0,.2));border-top:var(--sbt,0)}
 .sum b{font-family:'Bebas Neue';font-weight:400;font-size:var(--sb);line-height:.8;color:#0E5190}
 .sum span{font-family:'Bebas Neue';font-size:var(--ss);letter-spacing:2px;line-height:.95;text-align:left}
 .div{background:#fff;color:#000;margin-bottom:var(--mb,var(--cg));box-shadow:8px 8px 0 rgba(0,0,0,.25)}
@@ -52,22 +52,27 @@ h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;
 <div class="grid">
 <div class="col">
  <div class="div" style="order:0"><div class="dh"><span>U8 Boys</span><i>1st Division</i></div>
-  <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#14</small>Enzo Rodriguez</div><div class="st"><b>5</b><small>AST</small></div></div></div>
- <div class="div" style="order:1"><div class="dh"><span>U13 Girls</span><i></i></div>
+  <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#14</small>Enzo Rodriguez</div><div class="st"><b>5</b><small>AST</small></div></div>
+ </div>
+ <div class="div" style="order:1"><div class="dh"><span>U13 Girls</span><i>1st Division</i></div>
   <div class="r g"><div class="aw">Goals</div><div class="nm"><small>#14</small>Quinn Reilly</div><div class="st"><b>16</b><small>GOALS</small></div></div>
   <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#7</small>Mia Dzhurov</div><div class="st"><b>7</b><small>AST</small></div></div>
-  <div class="r k"><div class="aw">Goalkeeper</div><div class="nm"><small>Shared award</small>Grace Youna<br>Giuliana Eleazar-Steffen</div></div></div>
- <div class="div" style="order:4"><div class="dh"><span>U16 Boys</span><i>1st Division</i></div>
-  <div class="r g"><div class="aw">Goals</div><div class="nm"><small>#11</small>Anthony Valnev</div><div class="st"><b>16</b><small>GOALS</small></div></div>
-  <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#7</small>Quincy Watson</div><div class="st"><b>7</b><small>AST</small></div></div></div>
-</div><div class="col">
+  <div class="r k"><div class="aw">Goalkeeper</div><div class="nm"><small>Shared award</small>Grace Youna<br>Giuliana Eleazar-Steffen</div></div>
+ </div>
  <div class="div" style="order:2"><div class="dh"><span>U14 Boys</span><i>1st Division</i></div>
   <div class="r g"><div class="aw">Goals</div><div class="nm"><small>#32</small>Nathaniel Shaffer</div><div class="st"><b>20</b><small>GOALS</small></div></div>
   <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#3</small>Leo Nicolescu</div><div class="st"><b>16</b><small>AST</small></div></div>
-  <div class="r k"><div class="aw">Goalkeeper</div><div class="nm"><small>Best GK</small>Lucas Godinez</div></div></div>
+  <div class="r k"><div class="aw">Goalkeeper</div><div class="nm"><small>Best GK</small>Lucas Godinez</div></div>
+ </div>
+</div><div class="col">
  <div class="div" style="order:3"><div class="dh"><span>U15 Boys</span><i>1st Division</i></div>
   <div class="r g"><div class="aw">Goals</div><div class="nm"><small>#3</small>Alexander Valnev</div><div class="st"><b>12</b><small>GOALS</small></div></div>
-  <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#18</small>Julian Miranda</div><div class="st"><b>6</b><small>AST</small></div></div></div>
+  <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#18</small>Julian Miranda</div><div class="st"><b>6</b><small>AST</small></div></div>
+ </div>
+ <div class="div" style="order:4"><div class="dh"><span>U16 Boys</span><i>1st Division</i></div>
+  <div class="r g"><div class="aw">Goals</div><div class="nm"><small>#11</small>Anthony Valnev</div><div class="st"><b>16</b><small>GOALS</small></div></div>
+  <div class="r a"><div class="aw">Assists</div><div class="nm"><small>#7</small>Quincy Watson</div><div class="st"><b>7</b><small>AST</small></div></div>
+ </div>
 <div class="sum" style="order:9"><div><b>4</b><span>Top<br>scorers</span></div><div><b>5</b><span>Assist<br>leaders</span></div><div><b>3</b><span>Top<br>keepers</span></div></div>
 </div>
 </div>
