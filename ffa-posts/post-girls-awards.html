@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:var(--h);overflow:hidden;font-family:'Open Sans',sans-serif;color:#fff}
+.wrap{position:relative;width:1080px;height:var(--h);overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 40%,#1564ad,#0E5190 60%,#0a3d6e)}
+.court{position:absolute;inset:0;opacity:.12}
+.top{position:absolute;left:50px;right:50px;top:var(--pad);display:flex;align-items:center;justify-content:space-between}
+.logos{display:flex;align-items:center;gap:18px}
+.logos img{height:var(--logo)}
+.logos .sep{width:2px;height:calc(var(--logo)*.65);background:rgba(255,255,255,.45)}
+.logos .puma{height:calc(var(--logo)*.6)}
+.kick{background:#fff;color:#0E5190;font-family:'Bebas Neue';font-size:28px;letter-spacing:4px;padding:5px 14px 1px}
+.ttl{position:absolute;left:50px;right:50px;top:var(--tt);display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:var(--h1);line-height:.82;letter-spacing:4px;text-shadow:8px 8px 0 #BC232B}
+.bar{background:#F5DE1F;color:#000;transform:skewX(-12deg);padding:6px 22px 1px;box-shadow:7px 7px 0 #BC232B;margin-bottom:8px}
+.bar span{display:inline-block;transform:skewX(12deg);font-family:'Bebas Neue';font-size:var(--bar);letter-spacing:3px}
+.pol{position:absolute;background:#fff;padding:12px 12px 0;box-shadow:12px 14px 0 rgba(0,0,0,.3)}
+.pol img{display:block;width:100%}
+.pol div{font-family:'Bebas Neue';color:#0E5190;font-size:var(--pc);letter-spacing:2px;text-align:center;padding:7px 0 5px;line-height:1}
+.pol div b{font-weight:400;color:#BC232B}
+.p1{left:var(--p1x);top:var(--p1y);width:var(--p1w);transform:rotate(-4deg);z-index:4}
+.p2{left:var(--p2x);top:var(--p2y);width:var(--p2w);transform:rotate(2deg);z-index:2}
+.p3{left:var(--p3x);top:var(--p3y);width:var(--p3w);transform:rotate(5deg);z-index:3}
+.card{position:absolute;left:50px;right:50px;top:var(--ct);background:#fff;color:#000;box-shadow:10px 10px 0 rgba(0,0,0,.3);z-index:5}
+.dh{background:#000;color:#fff;font-family:'Bebas Neue';font-size:30px;letter-spacing:4px;padding:8px 18px 3px;display:flex;justify-content:space-between}
+.dh i{font-style:normal;color:#F5DE1F}
+.r{display:flex;align-items:center;gap:14px;padding:var(--rp) 18px;border-top:2px solid #e3e8ee}
+.r:first-of-type{border-top:0}
+.aw{flex:0 0 190px;font-family:'Bebas Neue';font-size:24px;letter-spacing:2px;color:#fff;text-align:center;padding:5px 0 1px;white-space:nowrap}
+.g .aw{background:#BC232B}.a .aw{background:#0E5190}.k .aw{background:#000;color:#F5DE1F}
+.nm{flex:1;font-family:'Bebas Neue';font-size:var(--nm);letter-spacing:1px;line-height:1}
+.nm small{display:block;font-family:'Open Sans';font-weight:800;font-size:13px;letter-spacing:2px;color:#7a8794;line-height:1.3}
+.st{text-align:right;font-family:'Bebas Neue';line-height:.85}
+.st b{display:block;font-weight:400;font-size:var(--stn);color:#BC232B}
+.a .st b{color:#0E5190}
+.st small{font-family:'Open Sans';font-weight:800;font-size:12px;letter-spacing:2px;color:#7a8794}
+.ft{position:absolute;left:0;right:0;bottom:0;height:var(--fh);background:#fff;display:flex;align-items:center;justify-content:center}
+.ft span{font-family:'Bebas Neue';font-size:var(--go);letter-spacing:5px;color:#0E5190}
+.ft em{font-style:normal;color:#BC232B}
+</style></head>
+<body><div class="wrap">
+<svg class="court" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="6">
+<rect x="60" y="60" width="960" height="1800"/><line x1="60" y1="960" x2="1020" y2="960"/><circle cx="540" cy="960" r="170"/>
+<path d="M300 60 A240 240 0 0 0 780 60"/><path d="M300 1860 A240 240 0 0 1 780 1860"/></g></svg>
+<div class="top"><div class="logos"><img src="assets/ffa-logo.png"><div class="sep"></div><img src="assets/idleague-logo.png"><div class="sep"></div><img class="puma" src="assets/puma.svg"></div><div class="kick">ID League Chicago · Session 1</div></div>
+<div class="ttl"><h1>U13 GIRLS</h1><div class="bar"><span>Award winners</span></div></div>
+<div class="pol p1"><img src="assets/g13-gk.jpg"><div>Top goalkeepers · <b>shared</b></div></div>
+<div class="pol p2"><img src="assets/g13-group.jpg"><div>U13 Girls · <b>Session 1</b></div></div>
+<div class="pol p3"><img src="assets/g13-mia.jpg"><div>Playmaker · <b>Mia</b></div></div>
+<div class="card"><div class="dh"><span>U13 Girls</span><i>1st Division</i></div>
+ <div class="r g"><div class="aw">Leading scorer</div><div class="nm"><small>#14</small>Quinn Reilly</div><div class="st"><b>16</b><small>GOALS</small></div></div>
+ <div class="r a"><div class="aw">Playmaker</div><div class="nm"><small>#7</small>Mia Dzhurov</div><div class="st"><b>7</b><small>AST</small></div></div>
+ <div class="r k"><div class="aw">Top goalkeeper</div><div class="nm"><small>Shared award · fewest goals allowed</small>Grace Youna &amp; Giuliana Eleazar-Steffen</div></div>
+</div>
+<div class="ft"><span>Congratulations, <em>ILFFA!</em></span></div>
+</div></body></html>
